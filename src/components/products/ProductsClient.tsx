@@ -1,10 +1,25 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useRouter, useSearchParams, usePathname } from "next/navigation";
 
 import ProductCard from "./ProductCard";
 import ErrorBoundary from "@/components/ui/ErrorBoundary";
 import { Category, Product } from "@/types/product";
+
+// Lazy-load SearchAndFilter
+const SearchAndFilter = dynamic(
+  () => import("./SearchAndFilter").then((mod) => mod.default),
+  {
+    loading: () => (
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="relative skeleton h-10 w-full max-w-md" />
+        <div className="skeleton h-10 min-w-50" />
+      </div>
+    ),
+    ssr: false,
+  },
+);
 
 
 interface ProductsClientProps {
@@ -25,7 +40,8 @@ const ProductsClient = ({
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
-
+  
+  const currentSearch = searchParams.get("search") || "";
   const currentPage = limit ? Math.floor(skip / limit) + 1 : 1;
   const totalPages = Math.ceil(total / limit);
 
@@ -44,7 +60,14 @@ const ProductsClient = ({
 
   return (
     <div className="space-y-6">
-
+      <ErrorBoundary
+        fallback={<div className="skeleton h-10 w-full max-w-md" />}
+      >
+        <SearchAndFilter
+          categories={categories}
+          initialSearch={currentSearch}
+        />
+      </ErrorBoundary>
 
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         <ErrorBoundary

@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import ImageWithFallback from "@/components/ui/ImageWithFallback";
+import ImageWithFallback from "../ui/ImageWithFallback";
 
 import { Product } from "@/types/product";
 
