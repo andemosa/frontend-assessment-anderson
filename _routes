@@ -1,0 +1,11 @@
+[
+  {
+    "version": 1,
+    "include": ["/products", "/products/:path*"],
+    "cache": {
+      "mode": "custom",
+      "cacheTtl": 60,
+      "cacheEverything": true
+    }
+  }
+]

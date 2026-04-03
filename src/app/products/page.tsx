@@ -11,6 +11,16 @@ interface PageProps {
   }>;
 }
 
+
+export const revalidate = 60;
+
+// Explicit Cloudflare headers
+export async function headers() {
+  return {
+    'Cache-Control': 'public, max-age=60, stale-while-revalidate=30',
+  };
+}
+
 /**
  * Server component - renders page layout immediately
  * Uses Suspense to stream ProductsGrid after initial HTML

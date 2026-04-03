@@ -71,6 +71,7 @@ export async function fetchProducts({
     next: {
       revalidate: 60,
     },
+    cf: { cacheEverything: true, cacheTtl: 60 },
   });
 
   if (!response.ok) {
@@ -100,6 +101,7 @@ export async function fetchProduct(id: number): Promise<ProductDetailResponse> {
       // Product details are relatively static, cache for 5 minutes
       revalidate: 300,
     },
+    cf: { cacheEverything: true, cacheTtl: 300 },
   });
 
   if (!response.ok) {
@@ -126,6 +128,7 @@ export async function fetchCategories(): Promise<Category[]> {
     next: {
       revalidate: 3600,
     },
+    cf: { cacheEverything: true, cacheTtl: 3600 },
   });
 
   if (!response.ok) {

@@ -17,6 +17,20 @@ const nextConfig: NextConfig = {
 			},
 		],
 	},
+
+	async headers() {
+		return [
+			{
+				source: "/:all*(js|css|png|jpg|jpeg|svg|woff2)",
+				headers: [
+					{
+						key: "Cache-Control",
+						value: "public, max-age=31536000, immutable",
+					},
+				],
+			},
+		];
+	},
 };
 
 export default nextConfig;
